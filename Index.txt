@@ -1,139 +1,87 @@
-# WEEK-22 — FLASK USER REGISTRATION
+Yes 👍 **Ubuntu and Windows completely separate sections** ga unte follow cheyyadam easy. Below version lo first **Ubuntu complete**, taruvatha **Windows complete**, and finally **GitHub update** separate ga petta.
 
-# COMPLETE GUIDE — UBUNTU + WINDOWS + GITHUB
+# WEEK-22
+
+# FLASK USER REGISTRATION
 
 GitHub Repository:
 
-```text
 Abhi-Mithra24/Week-22
+
+# ============================================================
+
+```
+                PART 1 — UBUNTU
 ```
 
----
+# ============================================================
 
-# ==========================================
+# 1. UBUNTU — CREATE PROJECT
 
-# PART A — UBUNTU / LINUX
+Open Terminal.
 
-# ==========================================
-
-# STEP 1 — CHECK PYTHON
-
-Ubuntu Terminal open చేయండి.
-
-Run:
+Check Python:
 
 ```bash
 python3 --version
 ```
 
-Example:
-
-```text
-Python 3.10.12
-```
-
-Python version కనిపిస్తే Python installed ఉంది.
-
-If Python not found:
+If Python is not installed:
 
 ```bash
 sudo apt update
 sudo apt install python3 python3-pip
 ```
 
-Then check again:
-
-```bash
-python3 --version
-pip3 --version
-```
-
----
-
-# STEP 2 — CREATE FLASK PROJECT
-
-Home directory కి వెళ్లండి:
+# 2. CREATE FLASK FOLDER
 
 ```bash
 cd ~
-```
-
-Project folder create చేయండి:
-
-```bash
 mkdir flask-registation
-```
-
-Project folder లోకి వెళ్లండి:
-
-```bash
 cd flask-registation
 ```
 
-Current location check:
-
-```bash
-pwd
-```
-
-Expected:
+Folder:
 
 ```text
-/home/USERNAME/flask-registation
+/home/USERNAME/flask-registation/
 ```
 
----
-
-# STEP 3 — CREATE VIRTUAL ENVIRONMENT
-
-Run:
+# 3. CREATE VIRTUAL ENVIRONMENT
 
 ```bash
 python3 -m venv venv
 ```
 
-If this error వస్తే:
+If you get:
 
 ```text
-The virtual environment was not created successfully
-because ensurepip is not available
+ensurepip is not available
 ```
 
-Install:
+Run:
 
 ```bash
 sudo apt install python3-venv
 ```
 
-If Python 3.10 is being used:
-
-```bash
-sudo apt install python3.10-venv
-```
-
-Then again:
+Then:
 
 ```bash
 python3 -m venv venv
 ```
 
----
-
-# STEP 4 — ACTIVATE VIRTUAL ENVIRONMENT
-
-Run:
+# 4. ACTIVATE VIRTUAL ENVIRONMENT
 
 ```bash
 source venv/bin/activate
 ```
 
-Terminal beginning లో:
+You should see:
 
 ```text
 (venv)
 ```
-
-కనిపిస్తుంది.
 
 Example:
 
@@ -141,33 +89,13 @@ Example:
 (venv) username@computer:~/flask-registation$
 ```
 
-This means virtual environment is active.
-
----
-
-# STEP 5 — INSTALL FLASK
-
-Make sure `(venv)` is visible.
-
-Run:
+# 5. INSTALL FLASK
 
 ```bash
 pip install flask
 ```
 
-Check:
-
-```bash
-pip show flask
-```
-
-Flask information కనిపిస్తే installation successful.
-
----
-
-# STEP 6 — CREATE app.py
-
-Project folder లో:
+# 6. CREATE app.py
 
 ```bash
 nano app.py
@@ -221,35 +149,13 @@ Enter
 Ctrl + X
 ```
 
----
-
-# STEP 7 — CREATE templates FOLDER
-
-Run:
+# 7. CREATE templates FOLDER
 
 ```bash
 mkdir templates
 ```
 
-Check:
-
-```bash
-ls
-```
-
-Expected:
-
-```text
-app.py
-templates
-venv
-```
-
----
-
-# STEP 8 — CREATE register.html
-
-Run:
+# 8. CREATE register.html
 
 ```bash
 nano templates/register.html
@@ -301,57 +207,42 @@ Enter
 Ctrl + X
 ```
 
----
-
-# STEP 9 — CHECK PROJECT STRUCTURE
-
-Run:
+# 9. CREATE .gitignore
 
 ```bash
-ls
+nano .gitignore
 ```
 
-Expected:
+Paste:
 
 ```text
-app.py
-templates
-venv
+venv/
+__pycache__/
+*.pyc
+.env
 ```
 
-Check templates:
+Save.
 
-```bash
-ls templates
-```
+# 10. UBUNTU PROJECT STRUCTURE
 
-Expected:
-
-```text
-register.html
-```
-
-Final structure:
+Your folder should look like:
 
 ```text
 flask-registation/
 │
 ├── app.py
+├── .gitignore
+│
 ├── templates/
 │   └── register.html
 │
 └── venv/
 ```
 
----
+# 11. RUN FLASK
 
-# STEP 10 — RUN FLASK
-
-Make sure virtual environment is active:
-
-```text
-(venv)
-```
+Make sure `(venv)` is visible.
 
 Run:
 
@@ -359,29 +250,19 @@ Run:
 python app.py
 ```
 
-Expected:
+You should see:
 
 ```text
-* Serving Flask app 'app'
-* Debug mode: on
-* Running on http://127.0.0.1:5000
+Running on http://127.0.0.1:5000
 ```
 
----
-
-# STEP 11 — OPEN FLASK IN BROWSER
-
-Open Chrome/Firefox.
-
-Enter:
+Open browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-Registration form should appear.
-
-Enter:
+Test:
 
 ```text
 Username: test
@@ -401,11 +282,7 @@ Expected:
 Registration successful!
 ```
 
----
-
-# STEP 12 — STOP FLASK
-
-Go back to terminal.
+# 12. STOP FLASK
 
 Press:
 
@@ -413,50 +290,15 @@ Press:
 Ctrl + C
 ```
 
-Flask server stops.
+---
+
+```
+          UBUNTU — GITHUB
+```
 
 ---
 
-# STEP 13 — CREATE .gitignore
-
-Inside project:
-
-```bash
-nano .gitignore
-```
-
-Paste:
-
-```text
-venv/
-__pycache__/
-*.pyc
-.env
-```
-
-Save:
-
-```text
-Ctrl + O
-Enter
-Ctrl + X
-```
-
-Why?
-
-`venv/` should not be uploaded to GitHub.
-
----
-
-# ==========================================
-
-# PART B — GITHUB SETUP IN UBUNTU
-
-# ==========================================
-
-# STEP 14 — INSTALL GIT
-
-Check:
+# 13. CHECK GIT
 
 ```bash
 git --version
@@ -469,11 +311,7 @@ sudo apt update
 sudo apt install git
 ```
 
----
-
-# STEP 15 — INSTALL GITHUB CLI
-
-Check:
+# 14. CHECK GITHUB CLI
 
 ```bash
 gh --version
@@ -485,11 +323,7 @@ If not installed:
 sudo apt install gh
 ```
 
----
-
-# STEP 16 — LOGIN TO GITHUB
-
-Run:
+# 15. LOGIN TO GITHUB
 
 ```bash
 gh auth login
@@ -499,29 +333,10 @@ Select:
 
 ```text
 GitHub.com
-```
-
-Then:
-
-```text
 HTTPS
-```
-
-Then:
-
-```text
 Yes
-```
-
-Then:
-
-```text
 Login with a web browser
 ```
-
-Browser opens.
-
-Complete GitHub authentication.
 
 Check:
 
@@ -529,25 +344,10 @@ Check:
 gh auth status
 ```
 
-Expected:
-
-```text
-Logged in to github.com as Abhi-Mithra24
-```
-
----
-
-# STEP 17 — CLONE EXISTING WEEK-22 REPOSITORY
-
-Go home:
+# 16. CLONE WEEK-22
 
 ```bash
 cd ~
-```
-
-Clone:
-
-```bash
 gh repo clone Abhi-Mithra24/Week-22
 ```
 
@@ -563,99 +363,73 @@ Check:
 ls
 ```
 
-Existing files may include:
-
-```text
-Index.txt
-README.md
-index.html
-jits-index.html
-touch.java
-```
-
 Do NOT delete existing files.
 
----
-
-# STEP 18 — COPY FLASK PROJECT INTO WEEK-22
-
-Run:
+# 17. COPY FLASK PROJECT
 
 ```bash
 cp -r ~/flask-registation ~/Week-22/
 ```
 
-Now:
-
-```text
-Week-22/
-└── flask-registation/
-```
-
----
-
-# STEP 19 — REMOVE venv FROM COPIED PROJECT
-
-Do not upload virtual environment.
-
-Run:
-
-```bash
-rm -rf ~/Week-22/flask-registation/venv
-```
-
-Check:
-
-```bash
-ls ~/Week-22/flask-registation
-```
-
-Expected:
-
-```text
-app.py
-templates
-.gitignore
-```
-
----
-
-# STEP 20 — CHECK GIT STATUS
-
-Go into repository:
+Go to repository:
 
 ```bash
 cd ~/Week-22
 ```
 
-Run:
+Remove `venv`:
+
+```bash
+rm -rf flask-registation/venv
+```
+
+# 18. CHECK STRUCTURE
+
+```text
+Week-22/
+│
+├── Index.txt
+├── README.md
+├── index.html
+├── jits-index.html
+├── touch.java
+│
+└── flask-registation/
+    │
+    ├── app.py
+    ├── .gitignore
+    │
+    └── templates/
+        └── register.html
+```
+
+# 19. ADD FLASK TO GIT
 
 ```bash
 git status
 ```
 
----
+Then:
 
-# STEP 21 — EMBEDDED GIT REPOSITORY ERROR
+```bash
+git add flask-registation
+```
 
-Sometimes Flask project itself has a `.git` folder.
+Check:
+
+```bash
+git status
+```
+
+# 20. IF EMBEDDED GIT ERROR APPEARS
 
 If you see:
 
 ```text
-warning: adding embedded git repository:
-flask-registation
+warning: adding embedded git repository
 ```
 
-Do NOT use:
-
-```text
-git submodule add
-```
-
-We want Flask project to be a normal folder inside Week-22.
-
-First:
+Run:
 
 ```bash
 git rm --cached -f flask-registation
@@ -673,103 +447,39 @@ Then:
 git add flask-registation
 ```
 
----
-
-# STEP 22 — CHECK STATUS AGAIN
-
-Run:
+Check:
 
 ```bash
 git status
 ```
 
-Expected:
-
-```text
-new file: flask-registation/.gitignore
-new file: flask-registation/app.py
-new file: flask-registation/templates/register.html
-```
-
-There should be NO:
-
-```text
-venv/
-```
-
-There should be NO:
-
-```text
-embedded git repository
-```
-
----
-
-# STEP 23 — COMMIT
-
-Run:
+# 21. COMMIT
 
 ```bash
 git commit -m "Add Flask user registration"
 ```
 
----
-
-# STEP 24 — PUSH TO GITHUB
-
-Run:
+# 22. PUSH TO GITHUB
 
 ```bash
 git push origin main
 ```
 
----
+Done!
 
-# STEP 25 — CHECK GITHUB
+# ============================================================
 
-Open:
-
-```text
-https://github.com/Abhi-Mithra24/Week-22
+```
+                PART 2 — WINDOWS
 ```
 
-Refresh.
+# ============================================================
 
-Expected structure:
+# 1. WINDOWS — INSTALL PYTHON
 
-```text
-Week-22/
-│
-├── Index.txt
-├── README.md
-├── index.html
-├── jits-index.html
-├── touch.java
-│
-└── flask-registation/
-    ├── .gitignore
-    ├── app.py
-    └── templates/
-        └── register.html
-```
+Install Python.
 
----
-
-# ==========================================
-
-# PART C — WINDOWS SETUP
-
-# ==========================================
-
-# STEP 1 — INSTALL PYTHON
-
-Windows browser open చేయండి.
-
-Install Python from the official Python website.
-
-During installation:
-
-IMPORTANT:
+During installation, IMPORTANT:
 
 Select:
 
@@ -777,28 +487,32 @@ Select:
 Add Python to PATH
 ```
 
-Then install.
+Then click:
 
----
+```text
+Install Now
+```
 
-# STEP 2 — CHECK PYTHON
+# 2. OPEN POWERSHELL
 
-Open:
+Press:
+
+```text
+Windows Key
+```
+
+Search:
 
 ```text
 PowerShell
 ```
 
-Run:
+Open PowerShell.
+
+# 3. CHECK PYTHON
 
 ```powershell
 py --version
-```
-
-or:
-
-```powershell
-python --version
 ```
 
 Example:
@@ -807,49 +521,27 @@ Example:
 Python 3.12.x
 ```
 
----
-
-# STEP 3 — CREATE FLASK PROJECT
-
-PowerShell:
+# 4. CREATE FLASK PROJECT
 
 ```powershell
+cd $HOME
 mkdir flask-registation
-```
-
-Go inside:
-
-```powershell
 cd flask-registation
 ```
 
-Check:
-
-```powershell
-pwd
-```
-
----
-
-# STEP 4 — CREATE VIRTUAL ENVIRONMENT
-
-Run:
+# 5. CREATE VIRTUAL ENVIRONMENT
 
 ```powershell
 py -m venv venv
 ```
 
----
-
-# STEP 5 — ACTIVATE VIRTUAL ENVIRONMENT
-
-PowerShell:
+# 6. ACTIVATE VIRTUAL ENVIRONMENT
 
 ```powershell
 venv\Scripts\Activate.ps1
 ```
 
-Expected:
+You should see:
 
 ```text
 (venv)
@@ -861,65 +553,41 @@ Example:
 (venv) PS C:\Users\Username\flask-registation>
 ```
 
----
+# 7. IF ACTIVATION ERROR
 
-# STEP 6 — IF WINDOWS BLOCKS ACTIVATION
-
-If you see an execution policy error:
+If you see:
 
 ```text
-running scripts is disabled on this system
+running scripts is disabled
 ```
 
-Run PowerShell as your normal user and execute:
+Run:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-If asked:
-
-```text
-Do you want to change the execution policy?
-```
-
-Enter:
+Type:
 
 ```text
 Y
 ```
 
-Then activate again:
+Then activate:
 
 ```powershell
 venv\Scripts\Activate.ps1
 ```
 
----
+# 8. INSTALL FLASK
 
-# STEP 7 — INSTALL FLASK
-
-Make sure `(venv)` appears.
-
-Run:
+Make sure `(venv)` is visible.
 
 ```powershell
 pip install flask
 ```
 
-Check:
-
-```powershell
-pip show flask
-```
-
----
-
-# STEP 8 — CREATE app.py
-
-You can use VS Code.
-
-Open project:
+# 9. OPEN PROJECT IN VS CODE
 
 ```powershell
 code .
@@ -931,34 +599,17 @@ Create:
 app.py
 ```
 
-Paste the same Flask code from the Ubuntu section.
-
-Save.
-
----
-
-# STEP 9 — CREATE templates FOLDER
-
-In VS Code:
+Create folder:
 
 ```text
-flask-registation/
-└── templates/
+templates
 ```
 
-Create:
+Inside `templates`, create:
 
 ```text
 register.html
 ```
-
-Paste the same HTML registration form from the Ubuntu section.
-
-Save.
-
----
-
-# STEP 10 — CREATE .gitignore
 
 Create:
 
@@ -966,7 +617,91 @@ Create:
 .gitignore
 ```
 
-Paste:
+# 10. app.py
+
+Use the SAME Flask code from the Ubuntu section:
+
+```python
+from flask import Flask, render_template, request
+from werkzeug.security import generate_password_hash
+
+app = Flask(__name__)
+
+users = []
+
+
+@app.route("/")
+def home():
+    return render_template("register.html")
+
+
+@app.route("/register", methods=["POST"])
+def register():
+    username = request.form["username"]
+    email = request.form["email"]
+    password = request.form["password"]
+
+    if any(user["email"] == email for user in users):
+        return "Email already registered!"
+
+    hashed_password = generate_password_hash(password)
+
+    users.append({
+        "username": username,
+        "email": email,
+        "password": hashed_password
+    })
+
+    return "Registration successful!"
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+# 11. register.html
+
+Use the SAME HTML code from the Ubuntu section:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+
+<body>
+
+    <h2>User Registration</h2>
+
+    <form method="POST" action="/register">
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</body>
+</html>
+```
+
+# 12. .gitignore
+
+Put:
 
 ```text
 venv/
@@ -975,44 +710,29 @@ __pycache__/
 .env
 ```
 
-Save.
-
----
-
-# STEP 11 — CHECK STRUCTURE
-
-Expected:
+# 13. WINDOWS PROJECT STRUCTURE
 
 ```text
 flask-registation/
 │
 ├── app.py
 ├── .gitignore
+│
 ├── templates/
 │   └── register.html
 │
 └── venv/
 ```
 
----
+# 14. RUN FLASK
 
-# STEP 12 — RUN FLASK
-
-Make sure `(venv)` is active.
-
-Run:
+In PowerShell:
 
 ```powershell
 python app.py
 ```
 
-Expected:
-
-```text
-Running on http://127.0.0.1:5000
-```
-
-Browser:
+Open browser:
 
 ```text
 http://127.0.0.1:5000
@@ -1020,9 +740,13 @@ http://127.0.0.1:5000
 
 Test registration.
 
----
+Expected:
 
-# STEP 13 — STOP FLASK
+```text
+Registration successful!
+```
+
+# 15. STOP FLASK
 
 Press:
 
@@ -1032,13 +756,13 @@ Ctrl + C
 
 ---
 
-# ==========================================
+```
+          WINDOWS — GITHUB
+```
 
-# PART D — GITHUB IN WINDOWS
+---
 
-# ==========================================
-
-# STEP 14 — INSTALL GIT
+# 16. INSTALL GIT
 
 Install Git for Windows.
 
@@ -1048,9 +772,7 @@ Check:
 git --version
 ```
 
----
-
-# STEP 15 — INSTALL GITHUB CLI
+# 17. INSTALL GITHUB CLI
 
 Install GitHub CLI.
 
@@ -1060,11 +782,7 @@ Check:
 gh --version
 ```
 
----
-
-# STEP 16 — LOGIN
-
-Run:
+# 18. LOGIN TO GITHUB
 
 ```powershell
 gh auth login
@@ -1079,81 +797,20 @@ Yes
 Login with a web browser
 ```
 
-Complete browser authentication.
-
 Check:
 
 ```powershell
 gh auth status
 ```
 
----
-
-# STEP 17 — CLONE WEEK-22
-
-Go to the folder where you want the repository.
-
-Example:
+# 19. CLONE WEEK-22
 
 ```powershell
 cd $HOME
-```
-
-Clone:
-
-```powershell
 gh repo clone Abhi-Mithra24/Week-22
 ```
 
 Go inside:
-
-```powershell
-cd Week-22
-```
-
-Check:
-
-```powershell
-dir
-```
-
-Existing files should appear.
-
----
-
-# STEP 18 — COPY FLASK PROJECT
-
-Suppose Flask project is in:
-
-```text
-C:\Users\Username\flask-registation
-```
-
-and Week-22 is:
-
-```text
-C:\Users\Username\Week-22
-```
-
-PowerShell:
-
-```powershell
-Copy-Item -Recurse "$HOME\flask-registation" "$HOME\Week-22\"
-```
-
----
-
-# STEP 19 — REMOVE venv FROM COPIED PROJECT
-
-If `venv` was copied:
-
-```powershell
-Remove-Item -Recurse -Force "$HOME\Week-22\flask-registation\venv"
-```
-
----
-
-# STEP 20 — GO TO WEEK-22
 
 ```powershell
 cd "$HOME\Week-22"
@@ -1162,26 +819,68 @@ cd "$HOME\Week-22"
 Check:
 
 ```powershell
+dir
+```
+
+# 20. COPY FLASK PROJECT
+
+Go home:
+
+```powershell
+cd $HOME
+```
+
+Copy:
+
+```powershell
+Copy-Item -Recurse ".\flask-registation" ".\Week-22\"
+```
+
+Go to Week-22:
+
+```powershell
+cd "$HOME\Week-22"
+```
+
+# 21. REMOVE VENV
+
+```powershell
+Remove-Item -Recurse -Force ".\flask-registation\venv"
+```
+
+# 22. CHECK GIT
+
+```powershell
 git status
 ```
 
----
+Add Flask:
 
-# STEP 21 — EMBEDDED GIT PROBLEM
+```powershell
+git add flask-registation
+```
 
-If:
+Check:
+
+```powershell
+git status
+```
+
+# 23. IF EMBEDDED GIT ERROR APPEARS
+
+If you see:
 
 ```text
 warning: adding embedded git repository
 ```
 
-appears:
+Run:
 
 ```powershell
 git rm --cached -f flask-registation
 ```
 
-Then remove old Git metadata:
+Then:
 
 ```powershell
 Remove-Item -Recurse -Force ".\flask-registation\.git"
@@ -1193,301 +892,32 @@ Then:
 git add flask-registation
 ```
 
----
-
-# STEP 22 — CHECK STATUS
-
-```powershell
-git status
-```
-
-Expected:
-
-```text
-new file: flask-registation/.gitignore
-new file: flask-registation/app.py
-new file: flask-registation/templates/register.html
-```
-
-`venv` should NOT appear.
-
----
-
-# STEP 23 — COMMIT
+# 24. COMMIT
 
 ```powershell
 git commit -m "Add Flask user registration"
 ```
 
----
-
-# STEP 24 — PUSH
+# 25. PUSH
 
 ```powershell
 git push origin main
 ```
 
----
+Done!
 
-# ==========================================
+# ============================================================
 
-# PART E — INDEX.TXT UPDATE
-
-# ==========================================
-
-# UBUNTU
-
-Go to Week-22:
-
-```bash
-cd ~/Week-22
+```
+             PART 3 — FINAL STRUCTURE
 ```
 
-Open:
+# ============================================================
 
-```bash
-nano Index.txt
-```
-
-Paste/update your instructions.
-
-Save:
-
-```text
-Ctrl + O
-Enter
-Ctrl + X
-```
-
-Check:
-
-```bash
-cat Index.txt
-```
-
-Then:
-
-```bash
-git add Index.txt
-git commit -m "Update project instructions"
-git push origin main
-```
-
----
-
-# WINDOWS
-
-Open `Index.txt` using VS Code or Notepad.
-
-Save changes.
-
-Then PowerShell:
-
-```powershell
-cd "$HOME\Week-22"
-```
-
-Run:
-
-```powershell
-git add Index.txt
-git commit -m "Update project instructions"
-git push origin main
-```
-
----
-
-# ==========================================
-
-# PART F — FUTURE FLASK WORK
-
-# ==========================================
-
-# UBUNTU
-
-Go to project:
-
-```bash
-cd ~/Week-22/flask-registation
-```
-
-Create virtual environment if needed:
-
-```bash
-python3 -m venv venv
-```
-
-Activate:
-
-```bash
-source venv/bin/activate
-```
-
-Install Flask if needed:
-
-```bash
-pip install flask
-```
-
-Run:
-
-```bash
-python app.py
-```
-
-Browser:
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-# WINDOWS
-
-Go to project:
-
-```powershell
-cd "$HOME\Week-22\flask-registation"
-```
-
-Create virtual environment if needed:
-
-```powershell
-py -m venv venv
-```
-
-Activate:
-
-```powershell
-venv\Scripts\Activate.ps1
-```
-
-Install Flask if needed:
-
-```powershell
-pip install flask
-```
-
-Run:
-
-```powershell
-python app.py
-```
-
-Browser:
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-# ==========================================
-
-# PART G — FUTURE GITHUB UPDATES
-
-# ==========================================
-
-After changing Flask files:
-
-## Ubuntu
-
-```bash
-cd ~/Week-22
-git status
-git add .
-git commit -m "Update Flask registration"
-git push origin main
-```
-
-## Windows
-
-```powershell
-cd "$HOME\Week-22"
-git status
-git add .
-git commit -m "Update Flask registration"
-git push origin main
-```
-
----
-
-# ==========================================
-
-# PART H — IMPORTANT GIT RULES
-
-# ==========================================
-
-## RULE 1 — DO NOT UPLOAD venv
-
-Never upload:
-
-```text
-venv/
-```
-
-`.gitignore` must contain:
-
-```text
-venv/
-```
-
----
-
-## RULE 2 — DO NOT UPLOAD SECRETS
-
-Never put these in GitHub:
-
-```text
-GitHub tokens
-Passwords
-API keys
-Secret keys
-Database passwords
-```
-
----
-
-## RULE 3 — DO NOT SHARE GITHUB TOKENS
-
-If a GitHub token is accidentally exposed, revoke it immediately from GitHub settings.
-
----
-
-## RULE 4 — ONE MAIN GIT REPOSITORY
-
-Correct:
+# GITHUB FINAL STRUCTURE
 
 ```text
 Week-22/
-├── .git/
-└── flask-registation/
-```
-
-Incorrect:
-
-```text
-Week-22/
-├── .git/
-└── flask-registation/
-    └── .git/
-```
-
-If embedded repository warning appears, follow the embedded Git repository steps above.
-
----
-
-# ==========================================
-
-# PART I — FINAL PROJECT STRUCTURE
-
-# ==========================================
-
-```text
-Week-22/
-│
-├── .git/
 │
 ├── Index.txt
 ├── README.md
@@ -1497,24 +927,25 @@ Week-22/
 │
 └── flask-registation/
     │
-    ├── .gitignore
     ├── app.py
+    ├── .gitignore
     │
     └── templates/
+        │
         └── register.html
 ```
 
-`venv/` may exist locally when developing, but it should NOT appear in GitHub.
+IMPORTANT:
 
----
+`venv/` can exist on your computer.
 
-# ==========================================
+`venv/` should NOT be on GitHub.
 
-# PART J — QUICK COMMANDS
+============================================================
+PART 4 — FUTURE USE
+===================
 
-# ==========================================
-
-## UBUNTU — START FLASK
+# UBUNTU — START FLASK
 
 ```bash
 cd ~/Week-22/flask-registation
@@ -1528,9 +959,7 @@ Browser:
 http://127.0.0.1:5000
 ```
 
----
-
-## WINDOWS — START FLASK
+# WINDOWS — START FLASK
 
 ```powershell
 cd "$HOME\Week-22\flask-registation"
@@ -1544,53 +973,53 @@ Browser:
 http://127.0.0.1:5000
 ```
 
----
+# GITHUB — UPDATE FILES
 
-## GITHUB — UPDATE
+UBUNTU:
 
-Both Ubuntu and Windows:
-
-```text
+```bash
+cd ~/Week-22
 git status
 git add .
 git commit -m "Update Flask registration"
 git push origin main
 ```
 
----
+WINDOWS:
 
-# ==========================================
-
-# SUCCESS CHECKLIST
-
-# ==========================================
-
-```text
-[ ] Python installed
-[ ] Flask project created
-[ ] Virtual environment created
-[ ] Virtual environment activated
-[ ] Flask installed
-[ ] app.py created
-[ ] templates/register.html created
-[ ] .gitignore created
-[ ] Flask server started
-[ ] Registration form opened
-[ ] Registration successful
-[ ] Git installed
-[ ] GitHub CLI installed
-[ ] GitHub authentication completed
-[ ] Week-22 cloned
-[ ] Existing Week-22 files preserved
-[ ] Flask project copied into Week-22
-[ ] venv removed from copied repository
-[ ] Embedded Git issue fixed if necessary
-[ ] git status checked
-[ ] Flask files committed
-[ ] Changes pushed to GitHub
-[ ] Index.txt updated
-[ ] Index.txt pushed to GitHub
-[ ] Final GitHub structure checked
+```powershell
+cd "$HOME\Week-22"
+git status
+git add .
+git commit -m "Update Flask registration"
+git push origin main
 ```
 
-# END OF WEEK-22 FLASK GUIDE
+============================================================
+IMPORTANT
+=========
+
+DO NOT upload:
+
+```text
+venv/
+```
+
+DO NOT upload:
+
+```text
+Passwords
+GitHub Tokens
+API Keys
+Secret Keys
+```
+
+Only ONE `.git` should exist:
+
+```text
+Week-22/.git
+```
+
+============================================================
+END
+===

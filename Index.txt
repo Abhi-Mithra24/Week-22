@@ -1,0 +1,278 @@
+# WEEK-22 — FLASK USER REGISTRATION SETUP
+
+## 1. Flask Project Create
+
+Ubuntu terminal:
+
+```bash
+mkdir flask-registation
+cd flask-registation
+```
+
+---
+
+## 2. Virtual Environment
+
+Create:
+
+```bash
+python3 -m venv venv
+```
+
+Activate:
+
+```bash
+source venv/bin/activate
+```
+
+Terminal lo `(venv)` kanipinchali.
+
+---
+
+## 3. Install Flask
+
+```bash
+pip install flask
+```
+
+---
+
+## 4. Flask Project Structure
+
+```text
+flask-registation/
+├── app.py
+└── templates/
+    └── register.html
+```
+
+* `app.py` → Flask application code
+* `templates/register.html` → Registration form
+
+---
+
+## 5. Run Flask
+
+```bash
+python app.py
+```
+
+Browser lo open:
+
+```text
+http://127.0.0.1:5000
+```
+
+Registration form lo:
+
+* Username
+* Email
+* Password
+
+enter chesi **Register** click cheyyali.
+
+Expected:
+
+```text
+Registration successful!
+```
+
+---
+
+# GITHUB — WEEK-22 REPOSITORY
+
+GitHub Repository:
+
+```text
+Abhi-Mithra24/Week-22
+```
+
+Existing project files ni disturb cheyyakunda Flask project ni same repository lo add cheyyali.
+
+---
+
+## 6. GitHub CLI Install
+
+```bash
+sudo apt install gh
+```
+
+---
+
+## 7. GitHub Login
+
+```bash
+gh auth login
+```
+
+Select:
+
+```text
+GitHub.com
+HTTPS
+Yes
+Login with a web browser
+```
+
+Browser authentication complete cheyyali.
+
+Check:
+
+```bash
+gh auth status
+```
+
+---
+
+## 8. Existing GitHub Repository Clone
+
+```bash
+cd ~
+gh repo clone Abhi-Mithra24/Week-22
+```
+
+Then:
+
+```bash
+cd ~/Week-22
+```
+
+Existing files check:
+
+```bash
+ls
+```
+
+---
+
+## 9. Flask Project Copy Into Week-22
+
+```bash
+cp -r ~/flask-registation ~/Week-22/
+```
+
+Virtual environment GitHub ki upload cheyyakudadhu:
+
+```bash
+rm -rf ~/Week-22/flask-registation/venv
+```
+
+---
+
+## 10. Embedded Git Repository Problem
+
+If this warning appears:
+
+```text
+warning: adding embedded git repository
+```
+
+Flask project lopala old `.git` folder undi ani meaning.
+
+Fix:
+
+```bash
+cd ~/Week-22
+git rm --cached -f flask-registation
+```
+
+Then:
+
+```bash
+rm -rf flask-registation/.git
+```
+
+Now Flask project ni normal folder laga add cheyyali:
+
+```bash
+git add flask-registation
+```
+
+---
+
+## 11. Check Git Status
+
+```bash
+git status
+```
+
+Expected:
+
+```text
+new file: flask-registation/.gitignore
+new file: flask-registation/app.py
+new file: flask-registation/templates/register.html
+```
+
+`venv` files kanipinchakudadhu.
+
+---
+
+# FINAL — PUSH TO GITHUB
+
+## 12. Commit
+
+```bash
+git commit -m "Add Flask user registration"
+```
+
+## 13. Push
+
+```bash
+git push origin main
+```
+
+---
+
+# FINAL PROJECT STRUCTURE
+
+```text
+Week-22/
+│
+├── Index.txt
+├── README.md
+├── index.html
+├── jits-index.html
+├── touch.java
+│
+└── flask-registation/
+    ├── .gitignore
+    ├── app.py
+    └── templates/
+        └── register.html
+```
+
+---
+
+# FUTURE UPDATES
+
+Flask project lo changes chesina tarvata:
+
+```bash
+cd ~/Week-22
+git add .
+git commit -m "Update Flask registration"
+git push
+```
+
+GitHub lo latest changes upload avutayi.
+
+---
+
+# IMPORTANT NOTES
+
+* `venv/` ni GitHub ki upload cheyyakudadhu.
+* `.git/` ni Flask project lopala separate repository ga maintain cheyyakudadhu.
+* GitHub password/token ni files lo save cheyyakudadhu.
+* Authentication kosam `gh auth login` use cheyyachu.
+* Flask development server kosam:
+
+```bash
+python app.py
+```
+
+* Browser:
+
+```text
+http://127.0.0.1:5000
+```

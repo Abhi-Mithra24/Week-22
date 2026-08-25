@@ -1,0 +1,215 @@
+Sure 👍 Ippudu manam chesina **Jenkins Installation & Setup steps anni serial order lo**, lab record lo rayadaniki easy ga isthunna.
+
+## EXPERIMENT NO: 4 — Jenkins Installation and Setup
+
+### Step 1: Check Java Installation
+
+Terminal open chesi:
+
+```bash
+java -version
+```
+
+Initially Java 17 undi.
+
+### Step 2: Update Package Repository
+
+```bash
+sudo apt update
+```
+
+### Step 3: Install Fontconfig
+
+```bash
+sudo apt install -y fontconfig
+```
+
+`fontconfig` already latest version ani vachindi.
+
+### Step 4: Add Jenkins Repository
+
+Jenkins repository already configured undadam valla `apt update` lo:
+
+```text
+https://pkg.jenkins.io/debian-stable
+```
+
+repository successfully detected ayyindi.
+
+### Step 5: Install Jenkins
+
+```bash
+sudo apt install -y jenkins
+```
+
+Jenkins **2.568.2** successfully install ayyindi.
+
+### Step 6: Start Jenkins
+
+First attempt lo:
+
+```bash
+sudo systemctl start jenkins
+```
+
+Jenkins start avvaledu.
+
+### Step 7: Check Jenkins Status
+
+```bash
+sudo systemctl status jenkins
+```
+
+Jenkins **Java 17** use chestundani error vachindi:
+
+```text
+Running with Java 17
+Supported Java versions are: [21, 25]
+```
+
+### Step 8: Install Java 21
+
+```bash
+sudo apt update
+sudo apt install -y openjdk-21-jre
+```
+
+Java 21 successfully install ayyindi.
+
+### Step 9: Verify Java 21
+
+```bash
+java -version
+```
+
+Output:
+
+```text
+openjdk version "21.0.11"
+```
+
+### Step 10: Configure Jenkins to Use Java 21
+
+Jenkins service ki Java 21 explicitly configure chesam:
+
+```bash
+sudo systemctl edit jenkins
+```
+
+Add chesina configuration:
+
+```ini
+[Service]
+Environment="JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64"
+```
+
+Save and exit.
+
+### Step 11: Reload systemd
+
+```bash
+sudo systemctl daemon-reload
+```
+
+### Step 12: Restart Jenkins
+
+```bash
+sudo systemctl restart jenkins
+```
+
+### Step 13: Verify Jenkins Status
+
+```bash
+sudo systemctl status jenkins --no-pager
+```
+
+Successful output:
+
+```text
+Active: active (running)
+```
+
+🎉 Jenkins successfully running ayyindi.
+
+### Step 14: Open Jenkins in Browser
+
+Browser lo:
+
+```text
+http://localhost:8080
+```
+
+open chesam.
+
+### Step 15: Get Initial Administrator Password
+
+Terminal lo:
+
+```bash
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+
+Generated password ni **Unlock Jenkins** page lo enter chesam.
+
+### Step 16: Install Suggested Plugins
+
+Jenkins setup wizard lo:
+
+**Install suggested plugins**
+
+select chesam.
+
+Plugins install ayyayi, including:
+
+* Git
+* Pipeline
+* Credentials
+* Gradle
+* Ant
+* JUnit
+* SSH Build Agents
+* Workspace Cleanup
+* Matrix Authorization Strategy
+* Email Extension
+* GitHub Branch Source
+
+and required dependencies.
+
+### Step 17: Create Jenkins Administrator Account
+
+Setup wizard lo administrator:
+
+* Username
+* Password
+* Full Name
+* Email Address
+
+enter chesi account create chesam.
+
+### Step 18: Jenkins URL Configuration
+
+Jenkins URL:
+
+```text
+http://localhost:8080/
+```
+
+verify chesi **Save and Finish** select chesam.
+
+### Step 19: Explore Jenkins Environment
+
+Jenkins dashboard lo following options explore cheyyachu:
+
+* Dashboard
+* New Item
+* Build History
+* Manage Jenkins
+* Credentials
+* Plugins
+* Nodes
+* System Log
+* Jobs/Projects
+
+### Final Result
+
+**Jenkins was successfully installed and configured on Ubuntu. Java 21 was configured for Jenkins, the Jenkins service was started successfully, the initial setup wizard and suggested plugins were completed, and the Jenkins environment was explored.**
